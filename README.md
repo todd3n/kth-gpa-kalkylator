@@ -1,6 +1,6 @@
 # KTH GPA-kalkylator
 
-Räkna ut ditt GPA på Industriell ekonomi (CINEK) på KTH, viktat efter högskolepoäng.
+Räkna ut ditt GPA på Industriell ekonomi (CINEK26) på KTH, viktat efter högskolepoäng.
 
 - Välj betyg per kurs (F–A). Betygen sparas i webbläsaren.
 - Resultatsidan visar ditt GPA och jämför med KTH-snittet för samma kurser.
