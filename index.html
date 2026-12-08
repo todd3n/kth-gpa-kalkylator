@@ -3,231 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Räkna ut GPA – KTH Industriell ekonomi</title>
+<title>KTH GPA-kalkylator – Industriell ekonomi</title>
 <meta name="description" content="Räkna ut ditt GPA på Industriell ekonomi (CINEK) på KTH, viktat efter högskolepoäng.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --ink:#222222; --muted:#6b6b6b; --line:#dddddd; --soft:#f2f2f2;
-  --blue:#2464f9; --blue-dark:#1b4fd0;
-  --purple-bg:#ead9ff; --purple:#7a1fd1;
-  --green-bg:#dcfbd9; --green:#2a9d1e;
-  --sky-bg:#d4effb; --sky-ink:#0b2a4a;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:"Plus Jakarta Sans",Arial,sans-serif;
-  background:#ffffff; color:var(--ink); line-height:1.55; -webkit-font-smoothing:antialiased;
-}
-a{color:inherit}
-button{font:inherit;cursor:pointer;color:inherit}
-
-/* header */
-.top{max-width:940px;margin:0 auto;padding:18px 16px;display:flex;align-items:center;justify-content:space-between}
-.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;color:var(--blue);letter-spacing:-.5px;text-decoration:none}
-.logo svg{width:22px;height:22px}
-.pill{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
-.pill:hover{background:var(--soft)}
-.pill.blue{background:var(--blue);border-color:var(--blue);color:#fff}
-.pill.blue:hover{background:var(--blue-dark)}
-
-/* form view */
-.wrap{max-width:567px;margin:0 auto;padding:12px 16px 64px}
-.emoji{font-size:52px;line-height:1;margin-bottom:22px}
-h1{font-size:40px;font-weight:700;letter-spacing:-1.2px;line-height:1.2;margin-bottom:14px}
-.intro{font-size:15px;margin-bottom:24px}
-.seg-row{display:flex;align-items:center;gap:12px;margin-bottom:26px}
-.seg{flex:1;display:flex;background:#ececec;border-radius:8px;padding:3px}
-.seg button{flex:1;border:1px solid transparent;background:transparent;border-radius:6px;padding:6px 8px;font-size:14px;color:#777}
-.seg button.on{background:#fff;color:var(--ink);font-weight:500;border-color:#dcdcdc}
-.link-btn{border:none;background:none;font-size:13px;color:#777;font-weight:500}
-.link-btn:hover{color:var(--ink)}
-
-.course{margin-bottom:22px}
-.course-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
-.course-name{font-size:15px;font-weight:600;letter-spacing:-.2px}
-.course-name small{font-size:12px;font-weight:400;color:var(--muted)}
-.course-pts{color:var(--blue);font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.grades{display:flex;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-.grades button{
-  flex:1;height:56px;border:1px solid var(--line);border-left-width:0;background:#fff;font-size:16px;
-  transition:background .12s;
-}
-.grades button:first-child{border-left-width:1px;border-radius:8px 0 0 8px}
-.grades button:last-child{border-radius:0 8px 8px 0}
-.grades button:hover{background:#f7f7f7}
-.grades button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
-.empty{color:var(--muted);font-size:15px;padding:24px 0}
-
-.cta{
-  width:100%;height:48px;border:none;border-radius:8px;background:var(--blue);color:#fff;
-  font-size:15px;font-weight:600;margin-top:10px;
-}
-.cta:hover{background:var(--blue-dark)}
-.hint{font-size:13px;color:var(--muted);margin-top:10px;text-align:center;min-height:18px}
-
-/* read more */
-.divider{height:1px;background:#eee;margin:56px 0 40px}
-.article h2{font-size:26px;font-weight:700;letter-spacing:-.6px;margin:0 0 12px}
-.article h3{font-size:18px;font-weight:700;letter-spacing:-.3px;margin:28px 0 8px}
-.article p{font-size:15px;margin-bottom:12px}
-.scale-list{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:14px 0 6px}
-.scale-item{background:#f6f8ff;border-radius:10px;padding:10px 4px;text-align:center}
-.scale-item b{display:block;font-size:18px}
-.scale-item input{
-  width:100%;border:1px solid transparent;background:transparent;text-align:center;font:inherit;font-size:13px;color:var(--muted);
-  border-radius:6px;padding:2px 0;
-}
-.scale-item input:focus{outline:none;border-color:var(--blue);background:#fff;color:var(--ink)}
-.formula{background:var(--soft);border-radius:10px;padding:14px 16px;font-size:15px;margin:10px 0 14px}
-.faq{border-top:1px solid #eee;padding:14px 0}
-.faq summary{font-weight:600;font-size:15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
-.faq summary::after{content:"+";color:var(--muted);font-weight:400}
-.faq[open] summary::after{content:"–"}
-.faq p{margin-top:8px}
-.src{font-size:13px;color:var(--muted)}
-.src a{color:var(--blue)}
-
-/* result view */
-.result{max-width:940px;margin:0 auto;padding:24px 16px 64px;display:none}
-.result.show{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.big-wrap{text-align:center}
-.big-label{font-size:14px;color:var(--muted)}
-.big{font-size:104px;font-weight:700;letter-spacing:-3px;line-height:1.1;font-variant-numeric:tabular-nums}
-.big-actions{display:flex;gap:8px;justify-content:center;margin-top:12px}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{border-radius:12px;padding:16px 14px}
-.tile .t{font-size:15px;font-weight:500;line-height:1.25;min-height:38px}
-.tile .v{font-size:28px;font-weight:700;margin-top:10px;font-variant-numeric:tabular-nums}
-.tile .v small{font-size:14px;font-weight:500}
-.tile.purple{background:var(--purple-bg)} .tile.purple .t{color:#3d0b6b} .tile.purple .v{color:var(--purple)}
-.tile.green{background:var(--green-bg)} .tile.green .t{color:#124d0c} .tile.green .v{color:var(--green)}
-.tile.sky{background:var(--sky-bg);grid-column:1 / -1}
-.tile.sky .t{color:var(--sky-ink);min-height:0}
-.tile.sky .v{color:var(--blue)}
-.tile.sky p{font-size:13px;color:var(--sky-ink);margin-top:6px}
-.cmp{grid-column:1 / -1;margin-top:8px}
-.cmp h3{font-size:18px;font-weight:700;text-align:center;margin-bottom:4px}
-.cmp .sub{font-size:13px;color:var(--muted);text-align:center;margin-bottom:14px}
-.cmp-row{display:grid;grid-template-columns:1fr 70px 80px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid #eee;font-size:14px}
-.cmp-row.head{border-top:none;font-size:12px;color:var(--muted);padding-bottom:4px}
-.cmp-row .num{text-align:right;font-variant-numeric:tabular-nums}
-.badge{display:inline-block;min-width:28px;text-align:center;border-radius:6px;padding:2px 6px;font-weight:600;font-size:13px;background:#eef3ff;color:var(--blue)}
-.badge.none{background:#f2f2f2;color:#999;font-weight:400}
-
-footer{max-width:567px;margin:0 auto;padding:0 16px 40px;font-size:12px;color:#999;text-align:center}
-
-@media (max-width:760px){
-  .result.show{grid-template-columns:1fr;gap:28px}
-  .big{font-size:84px}
-}
-@media (max-width:480px){
-  h1{font-size:32px}
-  .grades button{height:48px;font-size:15px}
-  .scale-list{grid-template-columns:repeat(4,1fr)}
-  .tile .v{font-size:24px}
-}
+:root{--ink:#202a33;--muted:#66747f;--line:#d9e0e4;--paper:#fff;--bg:#fafaf8;--blue:#005b8f;--blue-dark:#00466d;--blue-soft:#eef4f7;--green:#276b52;--green-soft:#f0f6f2;--shadow:none}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}button,input{font:inherit}button{cursor:pointer;color:inherit}a{color:var(--blue)}
+.top{max-width:1120px;margin:auto;padding:17px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.logo{display:flex;align-items:center;gap:11px;font-size:14px;font-weight:600;letter-spacing:.01em;text-decoration:none;color:var(--ink)}.brand-kth{color:var(--blue);font-size:17px;font-weight:750;letter-spacing:.06em}.logo-divider{width:1px;height:19px;background:var(--line)}.nav-actions{display:flex;gap:20px;align-items:center}.pill{border:1px solid var(--line);background:var(--paper);border-radius:4px;padding:8px 12px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background .15s,border-color .15s}.pill:hover{border-color:#9eafb9;background:#f6f8f9}.pill.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.pill.primary:hover{background:var(--blue-dark)}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 24px 68px}.hero{min-height:270px;padding:38px 38px 34px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;border-bottom:1px solid var(--line);background-color:#f5f4ee;background-image:linear-gradient(90deg,rgba(248,248,245,.98) 0%,rgba(248,248,245,.92) 28%,rgba(248,248,245,.48) 54%,rgba(248,248,245,.04) 100%),url("assets/kth-campus-editorial.webp");background-size:cover;background-position:center 48%}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;border-radius:0;padding:0;color:var(--blue);font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}.eyebrow-dot{display:none}.hero h1{font-size:clamp(32px,4vw,42px);line-height:1.15;letter-spacing:-1.25px;font-weight:600;margin:13px 0 11px;max-width:470px}.hero h1 span{color:var(--ink)!important}.hero p{max-width:475px;color:#53616c;font-size:14px}.card{background:var(--paper);border:1px solid var(--line);border-radius:5px;box-shadow:none}.selection-card{padding:16px 19px;margin:18px 0 14px}.selection-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}.selection-label{font-size:12px;font-weight:700}.selection-help{font-size:11px;color:var(--muted);margin-top:2px}.seg{display:flex;padding:2px;background:#f4f6f6;border:1px solid var(--line);border-radius:4px;gap:2px}.seg button{border:0;background:transparent;border-radius:3px;padding:7px 12px;font-size:11px;color:#5e6c76;font-weight:600;white-space:nowrap}.seg button.on{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 1px #c9d6dd}.link-btn{border:0;background:transparent;color:#66747f;font-size:11px;font-weight:600;padding:7px}.link-btn:hover{color:#a33c36}.progress{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:12px;border-top:1px solid #e8edef}.progress-copy{font-size:11px;color:var(--muted)}.progress-copy b{color:var(--ink)}.progress-track{height:4px;background:#edf0f1;border-radius:2px;overflow:hidden;flex:1;max-width:180px}.progress-fill{height:100%;width:0;background:var(--blue);border-radius:2px;transition:width .2s}
+.course-list{display:block;background:var(--paper);border:1px solid var(--line);border-radius:5px;overflow:hidden}.course{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:center;padding:15px 18px;background:#fff;border:0;border-bottom:1px solid #e8edef;transition:background .12s}.course:last-child{border-bottom:0}.course:focus-within,.course:hover{background:#fcfdfd;box-shadow:none}.course-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0}.course-name{font-size:13px;font-weight:600;letter-spacing:0}.course-name small{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:2px}.course-pts{font-size:11px;font-weight:600;color:var(--blue);white-space:nowrap}.grades{display:flex;gap:4px}.grades button{flex:1;min-width:0;height:32px;border:1px solid #d9e0e4;border-radius:3px;background:#fff;color:#52616c;font-size:11px;font-weight:600;transition:background .12s,border-color .12s}.grades button:hover{background:#f5f8f9;border-color:#9aafbb;color:var(--blue)}.grades button.on{background:#e8f1f5;border-color:#7597aa;color:#004d75;box-shadow:inset 0 0 0 1px #7597aa}.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px;background:white;border:1px dashed var(--line);border-radius:4px}
+.action-card{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;margin-top:12px}.action-note{font-size:11px;color:var(--muted)}.action-note b{display:block;color:var(--ink);font-size:12px;font-weight:650}.cta{border:1px solid var(--blue);border-radius:4px;background:var(--blue);color:#fff;padding:10px 16px;font-size:12px;font-weight:650;transition:background .15s}.cta:hover{background:var(--blue-dark)}.hint{font-size:11px;color:#a43e37;text-align:center;min-height:18px;margin-top:6px}.article{margin-top:38px;padding-top:22px;border-top:1px solid var(--line)}.article h2{font-size:19px;letter-spacing:-.3px;font-weight:600;margin-bottom:7px}.article h3{font-size:13px;font-weight:650;margin:18px 0 6px}.article p{font-size:12px;color:var(--muted);margin-bottom:9px}.scale-list{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0}.scale-item{background:#fff;border:1px solid var(--line);border-radius:3px;padding:7px 4px;text-align:center}.scale-item b{display:block;font-size:13px;font-weight:650}.scale-item input{width:100%;border:1px solid transparent;background:transparent;text-align:center;font:inherit;font-size:11px;color:var(--muted);border-radius:2px;padding:2px 0}.scale-item input:focus{outline:1px solid #769aae;background:#fff;color:var(--ink)}.formula{background:#f1f5f6;border-left:2px solid #92abb8;padding:10px 12px;font-size:12px;color:#42545f;margin:8px 0 10px}.faq{border-top:1px solid #e8edef;padding:10px 0}.faq summary{font-weight:600;font-size:12px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}.faq summary::after{content:"+";color:var(--muted)}.faq[open] summary::after{content:"−"}.faq p{margin-top:7px}.src{font-size:10px;color:var(--muted)}.src a{color:var(--blue)}
+.result{max-width:1040px;margin:0 auto;padding:28px 24px 68px;display:none}.result.show{display:block}.result-heading{margin:0 0 20px;padding-bottom:14px;border-bottom:1px solid var(--line)}.result-heading .eyebrow{margin-bottom:7px}.result-heading h1{font-size:27px;letter-spacing:-.55px;font-weight:600}.result-heading p{color:var(--muted);font-size:12px}.result-grid{display:grid;grid-template-columns:.86fr 1.14fr;gap:14px}.score-card{padding:20px 22px;text-align:left;display:flex;flex-direction:column;justify-content:center;min-height:190px;background:#fff}.big-label{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.1em}.big{font-size:64px;font-weight:600;letter-spacing:-3px;line-height:1.12;font-variant-numeric:tabular-nums;color:var(--ink);margin:2px 0 13px}.big-actions{display:flex;gap:7px;justify-content:flex-start;flex-wrap:wrap}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tile{border:1px solid var(--line);border-radius:4px;padding:14px;background:#fff}.tile .t{font-size:10px;color:var(--muted);font-weight:600}.tile .v{font-size:23px;font-weight:650;letter-spacing:-.4px;margin-top:5px;font-variant-numeric:tabular-nums}.tile .v small{font-size:11px;font-weight:500;color:var(--muted)}.tile.green{background:#f5f8f5}.tile.green .v{color:var(--green)}.tile.sky{grid-column:1/-1;background:#f2f6f8}.tile.sky .v{color:var(--blue)}.tile.sky p{font-size:11px;color:#536773;margin-top:3px}.cmp{grid-column:1/-1;padding:17px;margin-top:2px}.cmp h2{font-size:15px;letter-spacing:-.1px;font-weight:650}.cmp .sub{font-size:11px;color:var(--muted);margin:2px 0 12px}.cmp-row{display:grid;grid-template-columns:minmax(0,1fr) 52px 74px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #e8edef;font-size:11px}.cmp-row.head{border-top:0;font-size:10px;color:var(--muted);padding:0 0 6px}.cmp-row .num{text-align:right;font-variant-numeric:tabular-nums}.badge{display:inline-block;min-width:25px;text-align:center;border:1px solid #d3e1e8;border-radius:3px;padding:2px 5px;font-weight:650;font-size:10px;background:#f2f6f8;color:var(--blue)}.badge.none{background:#f6f7f7;color:#89959d;font-weight:400;border-color:#e7eaeb}.result-bottom{display:flex;justify-content:flex-start;gap:8px;margin-top:14px}
+footer{max-width:1040px;margin:0 auto;padding:0 24px 28px;font-size:10px;color:#869198;text-align:center}
+dialog{border:1px solid #cfd9de;border-radius:6px;padding:0;width:min(500px,calc(100% - 28px));max-height:85vh;box-shadow:0 12px 40px #17253024;color:var(--ink)}dialog::backdrop{background:#202a3388}dialog[open]{position:fixed;inset:0;margin:auto}.dialog-head{display:flex;justify-content:space-between;align-items:flex-start;padding:18px 18px 12px}.dialog-head h2{font-size:17px;letter-spacing:-.2px;font-weight:650}.dialog-head p{font-size:11px;color:var(--muted);margin-top:3px}.icon-btn{border:1px solid var(--line);background:#fff;border-radius:3px;width:29px;height:29px;font-size:16px;color:#65717a}.dialog-body{padding:0 18px 18px}.field-label{display:block;font-size:11px;font-weight:650;margin-bottom:5px}.name-input{width:100%;border:1px solid #cfd9de;border-radius:3px;padding:10px;font-size:13px;outline:none}.name-input:focus{border-color:#5a8aa5;box-shadow:0 0 0 2px #005b8f20}.privacy-note{font-size:10px;line-height:1.5;color:var(--muted);margin:9px 0 13px}.dialog-actions{display:flex;gap:7px;justify-content:flex-end}.board-list{list-style:none;display:grid;gap:0}.board-row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:9px;padding:9px 4px;border-bottom:1px solid #e8edef}.board-row:first-child{border-top:1px solid #e8edef}.rank{width:24px;height:24px;border:1px solid #d9e0e4;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:650;color:#5b6870}.board-row:nth-child(1) .rank{border-color:#c1a977;color:#795b1c}.board-name{font-weight:600;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.board-meta{font-size:10px;color:var(--muted)}.board-gpa{font-size:14px;font-weight:650;color:var(--blue);font-variant-numeric:tabular-nums}.board-empty{padding:18px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:3px}
+@media(max-width:720px){.top{padding:14px 17px}.wrap{padding:14px 16px 54px}.result{padding:19px 16px 54px}.result-grid{grid-template-columns:1fr}.score-card{min-height:150px}.hero{min-height:240px;padding:28px 24px;background-position:60% center}.selection-card{padding:14px}.selection-top{align-items:flex-start;flex-direction:column}.selection-top>div:last-child{width:100%;justify-content:space-between!important}.seg{flex:1}.seg button{flex:1;padding:8px 6px}.progress-track{max-width:120px}.course{grid-template-columns:1fr;gap:10px;padding:13px 14px}.course-head{align-items:flex-start}.grades button{height:34px}.action-card{padding:12px;position:static}.article{margin-top:30px}.nav-actions{gap:8px}}
+@media(max-width:430px){.top{padding:12px}.logo{font-size:12px;gap:8px}.brand-kth{font-size:15px}.nav-actions{gap:6px}.pill{padding:7px 9px;font-size:10px}.hero{min-height:225px;padding:24px 18px;background-position:62% center}.hero h1{font-size:32px}.hero p{font-size:12px;max-width:300px}.course-name{font-size:12px}.grades{gap:3px}.grades button{height:32px;font-size:10px}.action-card{padding:11px}.action-note{font-size:10px}.cta{padding:9px 11px;font-size:11px}.tile{padding:12px}.tile .v{font-size:21px}.cmp{padding:13px}.cmp-row{grid-template-columns:minmax(0,1fr) 42px 60px;gap:5px}.scale-list{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
 
-<header class="top">
-  <a class="logo" href="#" onclick="showForm();return false">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>
-    kth gpa
-  </a>
-  <button class="pill" id="shareBtn" onclick="exportGrades()">Spara ⤓</button>
-</header>
+<header class="top"><a class="logo" href="#" onclick="showForm();return false"><span class="brand-kth">KTH</span><span class="logo-divider" aria-hidden="true"></span><span>GPA-kalkylator</span></a><nav class="nav-actions" aria-label="Verktyg"><button class="pill" onclick="openLeaderboard()">Topplista</button><button class="pill" id="shareBtn" onclick="exportGrades()">Exportera betyg</button></nav></header>
 
-<!-- FORM -->
-<main class="wrap" id="formView">
-  <div class="emoji" aria-hidden="true">🎓</div>
-  <h1>Räkna ut GPA</h1>
-  <p class="intro">Räkna ut ditt GPA på Industriell ekonomi (CINEK) på KTH. Välj betyg för varje kurs så räknas ditt snitt ut, viktat efter högskolepoäng. <a href="#las-mer">Läs mer nedan</a></p>
+<main class="wrap" id="formView"><section class="hero"><div class="eyebrow">KTH · Industriell ekonomi</div><h1>Beräkna ditt GPA</h1><p>Välj betyg för kurserna du har läst. Ditt viktade snitt jämförs med KTH:s kursstatistik.</p></section><section class="card selection-card" aria-label="Välj årskurs"><div class="selection-top"><div><div class="selection-label">Välj årskurs</div><div class="selection-help">Dina val sparas automatiskt i den här webbläsaren.</div></div><div style="display:flex;align-items:center;gap:7px"><div class="seg" id="yearSeg" role="group" aria-label="Årskurs"></div><button class="link-btn" onclick="clearGrades()">Rensa val</button></div></div><div class="progress"><div class="progress-copy" id="progressText">Välj betyg för att komma igång</div><div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div></div></section><div class="course-list" id="courses"></div><section class="card action-card"><div class="action-note"><b id="actionCount">Inga betyg valda än</b>Du kan ändra dina val när som helst.</div><button class="cta" onclick="showResult()">Visa mitt GPA <span aria-hidden="true">→</span></button></section><div class="hint" id="hint" role="status" aria-live="polite"></div><section class="article" id="las-mer"><h2>Så fungerar beräkningen</h2><p>GPA är ett viktat snitt: kurser med fler högskolepoäng påverkar resultatet mer. Bara kurser där du har valt ett betyg räknas med.</p><h3>Poäng per betyg</h3><p>Ändra skalan om du vill använda en egen betygsvärdering. Standard: A = 5,0 och E = 3,0.</p><div class="scale-list" id="scaleList"></div><h3>Formel</h3><div class="formula">GPA = summan av (betygsvärde × högskolepoäng) / summan av högskolepoäng</div><details class="faq"><summary>Var kommer KTH-snittet ifrån?</summary><p>Från KTH:s sida Kursens utveckling. För varje kurs används det senaste kurstillfället där CINEK står som obligatoriskt program. Snittet gäller hela kurstillfället, inte bara din årskull.</p></details><details class="faq"><summary>Var sparas mina betyg?</summary><p>Dina betyg sparas automatiskt lokalt i webbläsaren. Använd Exportera betyg för att ta med dem till en annan enhet.</p></details><p class="src">Kursdata från KTH:s kursutveckling. Inte en officiell KTH-tjänst.</p><p style="margin-top:12px"><button class="pill" onclick="document.getElementById('importFile').click()">Importera betygsfil</button></p><input type="file" id="importFile" accept="application/json" style="display:none" onchange="importGrades(this.files[0])"></section></main>
 
-  <div class="seg-row">
-    <div class="seg" id="yearSeg"></div>
-    <button class="link-btn" onclick="clearGrades()">Rensa</button>
-  </div>
-
-  <div id="courses"></div>
-
-  <button class="cta" onclick="showResult()">Räkna ut GPA</button>
-  <div class="hint" id="hint"></div>
-
-  <div class="divider"></div>
-
-  <section class="article" id="las-mer">
-    <h2>Så räknar du ut GPA</h2>
-    <p>GPA är ett viktat snitt av dina betyg. Kurser med fler högskolepoäng väger tyngre än små kurser.</p>
-
-    <h3>Ge bokstavsbetygen ett siffervärde</h3>
-    <p>Varje betyg motsvarar ett värde. Du kan ändra värdena nedan så räknas allt om direkt.</p>
-    <div class="scale-list" id="scaleList"></div>
-    <p class="src">E = 3,0 och A = 5,0. Stegen däremellan är 0,5. FX och F ger 0.</p>
-
-    <h3>Räkna ut ett betygsvärde för varje kurs</h3>
-    <p>Multiplicera betygets värde med kursens högskolepoäng.</p>
-    <div class="formula">Exempel: B i Envariabelanalys (7,5 hp) ger 4,5 × 7,5 = 33,75</div>
-
-    <h3>Dela med antalet högskolepoäng</h3>
-    <p>Lägg ihop betygsvärdena för alla betygsatta kurser och dela med summan av deras högskolepoäng.</p>
-    <div class="formula">GPA = summan av (betygsvärde × hp) / summan av hp</div>
-
-    <h3>Vanliga frågor</h3>
-    <details class="faq">
-      <summary>Varför räknas inte alla kurser med?</summary>
-      <p>Bara kurser du har valt betyg för räknas med. Kurser du inte har läst än påverkar inte snittet.</p>
-    </details>
-    <details class="faq">
-      <summary>Var kommer KTH-snittet ifrån?</summary>
-      <p>Från KTH:s sida Kursens utveckling. För varje kurs används det senaste kurstillfället där CINEK står som obligatoriskt program. Snittet gäller hela kurstillfället, inte bara din årskull.</p>
-    </details>
-    <details class="faq">
-      <summary>Sparas mina betyg?</summary>
-      <p>Ja, i den här webbläsaren. Vill du ha dem på en annan enhet trycker du på Spara uppe till höger och öppnar filen med Importera nedan.</p>
-    </details>
-    <p style="margin-top:18px"><button class="pill" onclick="document.getElementById('importFile').click()">Importera betyg</button></p>
-    <input type="file" id="importFile" accept="application/json" style="display:none" onchange="importGrades(this.files[0])">
-  </section>
-</main>
-
-<!-- RESULT -->
-<section class="result" id="resultView" aria-live="polite">
-  <div class="big-wrap">
-    <div class="big-label">Ditt GPA</div>
-    <div class="big" id="bigGpa">–</div>
-    <div class="big-actions">
-      <button class="pill" onclick="exportGrades()">⤓ Spara</button>
-      <button class="pill" style="border-color:transparent" onclick="showForm()">✎ Ändra betyg</button>
-    </div>
-  </div>
-  <div class="tiles">
-    <div class="tile purple">
-      <div class="t">Betygsatta kurser</div>
-      <div class="v" id="tCourses">0 <small>/0</small></div>
-    </div>
-    <div class="tile green">
-      <div class="t">Högskolepoäng</div>
-      <div class="v" id="tHp">0 <small>/0</small></div>
-    </div>
-    <div class="tile sky">
-      <div class="t">KTH-snitt för samma kurser</div>
-      <div class="v" id="tKth">–</div>
-      <p id="tKthText"></p>
-    </div>
-    <div class="cmp">
-      <h3>Dina kurser jämfört med KTH</h3>
-      <div class="sub">Ditt betyg och snittet på kursen med samma skala</div>
-      <div id="cmpRows"></div>
-    </div>
-  </div>
-</section>
-
+<section class="result" id="resultView" aria-live="polite"><div class="result-heading"><div class="eyebrow">Resultat · KTH Industriell ekonomi</div><h1>Ditt GPA</h1><p>Ditt GPA baserat på dina valda kurser och betyg.</p></div><div class="result-grid"><div class="card score-card"><div class="big-label">DITT GPA</div><div class="big" id="bigGpa">–</div><div class="big-actions"><button class="pill primary" onclick="openSaveDialog()">Spara till topplistan</button><button class="pill" onclick="showForm()">Ändra betyg</button></div></div><div class="tiles"><div class="tile"><div class="t">Betygsatta kurser</div><div class="v" id="tCourses">0</div></div><div class="tile green"><div class="t">Högskolepoäng</div><div class="v" id="tHp">0</div></div><div class="tile sky"><div class="t">KTH-snitt för samma kurser</div><div class="v" id="tKth">–</div><p id="tKthText"></p></div></div><div class="card cmp"><h2>Jämförelse per kurs</h2><div class="sub">Dina betyg jämfört med kursens KTH-snitt.</div><div id="cmpRows"></div></div></div><div class="result-bottom"><button class="pill" onclick="openLeaderboard()">Visa topplistan</button><button class="pill" onclick="exportGrades()">Exportera betyg</button></div></section>
 <footer>Kursdata från KTH:s kursutveckling. Inte en officiell KTH-tjänst.</footer>
+
+<dialog id="saveDialog" aria-labelledby="saveTitle"><form class="dialog-body" onsubmit="event.preventDefault();saveScore()"><div class="dialog-head" style="padding:22px 0 14px"><div><h2 id="saveTitle">Spara ditt resultat</h2><p id="saveSubtitle">Lägg till ditt namn på topplistan.</p></div><button class="icon-btn" type="button" aria-label="Stäng" onclick="document.getElementById('saveDialog').close()">×</button></div><label class="field-label" for="playerName">Namn eller smeknamn</label><input class="name-input" id="playerName" maxlength="24" autocomplete="nickname" placeholder="Till exempel Alex" required><p class="privacy-note">Topplistan sparas endast i den här webbläsaren och syns inte för andra besökare. Skriv gärna ett smeknamn i stället för ditt fullständiga namn.</p><div class="dialog-actions"><button class="pill" type="button" onclick="document.getElementById('saveDialog').close()">Avbryt</button><button class="pill primary" type="submit">Spara resultat</button></div></form></dialog><dialog id="leaderboardDialog" aria-labelledby="boardTitle"><div class="dialog-head"><div><h2 id="boardTitle">Topplista · topp 10</h2><p>Högsta sparade GPA i den här webbläsaren.</p></div><button class="icon-btn" type="button" aria-label="Stäng" onclick="document.getElementById('leaderboardDialog').close()">×</button></div><div class="dialog-body"><div id="leaderboardRows"></div><p class="privacy-note">Det här är en lokal topplista på din enhet. Resultat delas inte mellan besökare.</p><div class="dialog-actions"><button class="pill" type="button" onclick="document.getElementById('leaderboardDialog').close()">Stäng</button></div></div></dialog>
 
 <script>
 const ORDER = ['F','FX','E','D','C','B','A'];
@@ -248,157 +52,35 @@ const PROGRAM = {
   2: { title:'Årskurs 2', courses: [] },
   3: { title:'Årskurs 3', courses: [] }
 };
+const BOARD_KEY='kthGpaLeaderboard';
+function load(key,fb){try{const v=JSON.parse(localStorage.getItem(key));return v==null?fb:v}catch(e){return fb}}
+let scale={...DEFAULT_SCALE,...load('kthGpaScale2',{})};let grades=load('kthGpaGrades',{});let year=String(load('kthGpaYear','1'));let currentResult=null;
+function persist(){try{localStorage.setItem('kthGpaScale2',JSON.stringify(scale));localStorage.setItem('kthGpaGrades',JSON.stringify(grades));localStorage.setItem('kthGpaYear',JSON.stringify(year));return true}catch(e){return false}}
+function hint(msg){const el=document.getElementById('hint');el.textContent=msg;clearTimeout(hint.t);hint.t=setTimeout(()=>el.textContent='',3500)}
+function save(){if(!persist())hint('Kunde inte spara i webbläsaren. Exportera dina betyg som fil.')}
+const fmt=(n,d=2)=>(n==null||isNaN(n))?'–':n.toFixed(d).replace('.',',');const fmtShort=n=>(n==null||isNaN(n))?'–':String(Math.round(n*100)/100).replace('.',',');const total=c=>GRADES.reduce((s,g)=>s+(c.dist[g]||0),0);const kthAvg=c=>{const t=total(c);return t?GRADES.reduce((s,g)=>s+(c.dist[g]||0)*scale[g],0)/t:null};
+function calc(){const courses=PROGRAM[year].courses;let pts=0,hp=0,n=0,kPts=0;courses.forEach(c=>{const g=grades[c.code];if(!g)return;pts+=scale[g]*c.hp;hp+=c.hp;n++;const k=kthAvg(c);if(k!=null)kPts+=k*c.hp});return{gpa:hp?pts/hp:null,kth:hp?kPts/hp:null,hp,n,totalHp:courses.reduce((s,c)=>s+c.hp,0),count:courses.length}}
+function renderYear(){document.getElementById('yearSeg').innerHTML=Object.keys(PROGRAM).map(y=>`<button type="button" class="${y===year?'on':''}" aria-pressed="${y===year}" onclick="setYear('${y}')">${PROGRAM[y].title}</button>`).join('')}
+function setYear(y){year=String(y);save();renderYear();renderCourses()}
+function renderCourses(){const courses=PROGRAM[year].courses;const el=document.getElementById('courses');if(!courses.length){el.innerHTML=`<p class="empty">Kurserna för ${PROGRAM[year].title.toLowerCase()} läggs till senare.</p>`;updateProgress();return}el.innerHTML=courses.map(c=>{const g=grades[c.code];return`<article class="course"><div class="course-head"><div class="course-name">${c.name}<small>${c.code} · ${fmtShort(c.hp)} hp</small></div><div class="course-pts">${g?`${fmtShort(scale[g])} poäng`:''}</div></div><div class="grades" role="group" aria-label="Betyg för ${c.name}">${ORDER.map(gr=>`<button type="button" class="${g===gr?'on':''}" aria-label="${gr}" aria-pressed="${g===gr}" onclick="pick('${c.code}','${gr}')">${gr}</button>`).join('')}</div></article>`}).join('');updateProgress()}
+function updateProgress(){const cs=PROGRAM[year].courses;const n=cs.filter(c=>grades[c.code]).length;const pct=cs.length?Math.round(n/cs.length*100):0;document.getElementById('progressText').innerHTML=n?`<b>${n} av ${cs.length}</b> kurser betygsatta`: 'Välj betyg för att komma igång';document.getElementById('progressFill').style.width=pct+'%';document.getElementById('actionCount').textContent=n?`${n} ${n===1?'kurs':'kurser'} betygsatta`:'Inga betyg valda än';}
+function pick(code,g){if(grades[code]===g)delete grades[code];else grades[code]=g;save();renderCourses()}
+function clearGrades(){if(!Object.keys(grades).length)return;if(!confirm('Rensa alla sparade betyg?'))return;grades={};save();renderCourses()}
+function renderScale(){document.getElementById('scaleList').innerHTML=GRADES.map(g=>`<div class="scale-item"><b>${g}</b><input type="text" inputmode="decimal" aria-label="Värde för ${g}" value="${fmtShort(scale[g])}" onchange="setScale('${g}',this.value)"></div>`).join('')}
+function setScale(g,v){const n=parseFloat(String(v).replace(',','.'));if(!isNaN(n))scale[g]=n;save();renderScale();renderCourses()}
+function showResult(){const r=calc();if(!r.n){hint('Välj betyg för minst en kurs först.');return}currentResult={...r,year};document.getElementById('bigGpa').textContent=fmt(r.gpa);document.getElementById('tCourses').innerHTML=`${r.n} <small>/ ${r.count}</small>`;document.getElementById('tHp').innerHTML=`${fmtShort(r.hp)} <small>/ ${fmtShort(r.totalHp)} hp</small>`;document.getElementById('tKth').textContent=fmt(r.kth);const diff=r.gpa-r.kth;document.getElementById('tKthText').textContent=r.kth==null?'':`Du ligger ${fmt(Math.abs(diff))} ${diff>=0?'över':'under'} snittet för de här kurserna.`;document.getElementById('cmpRows').innerHTML=`<div class="cmp-row head"><div>Kurs</div><div class="num">Ditt</div><div class="num">KTH-snitt</div></div>`+PROGRAM[year].courses.map(c=>{const g=grades[c.code];return`<div class="cmp-row"><div>${c.name}</div><div class="num"><span class="badge ${g?'':'none'}">${g||'–'}</span></div><div class="num">${fmt(kthAvg(c))}</div></div>`}).join('');document.getElementById('formView').style.display='none';document.getElementById('resultView').classList.add('show');document.getElementById('shareBtn').classList.add('primary');history.replaceState(null,'','#resultat');window.scrollTo(0,0)}
+function showForm(){document.getElementById('resultView').classList.remove('show');document.getElementById('formView').style.display='';document.getElementById('shareBtn').classList.remove('primary');history.replaceState(null,'',location.pathname);window.scrollTo(0,0)}
+function openSaveDialog(){if(!currentResult){hint('Räkna ut ditt GPA först.');return}const dlg=document.getElementById('saveDialog');dlg.showModal();setTimeout(()=>document.getElementById('playerName').focus(),50)}
+function readBoard(){const b=load(BOARD_KEY,[]);return Array.isArray(b)?b.filter(x=>x&&typeof x.name==='string'&&Number.isFinite(Number(x.gpa))):[]}
+function saveScore(){if(!currentResult)return;const input=document.getElementById('playerName');const name=input.value.trim().replace(/\s+/g,' ');if(!name){input.focus();return}const board=readBoard();board.push({name,gpa:Number(currentResult.gpa.toFixed(4)),year:PROGRAM[currentResult.year].title,hp:currentResult.hp,createdAt:Date.now()});try{localStorage.setItem(BOARD_KEY,JSON.stringify(board));document.getElementById('saveDialog').close();input.value='';renderLeaderboard();document.getElementById('leaderboardDialog').showModal()}catch(e){document.getElementById('saveSubtitle').textContent='Kunde inte spara. Kontrollera webbläsarens lagringsutrymme.'}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderLeaderboard(){const items=readBoard().sort((a,b)=>Number(b.gpa)-Number(a.gpa)||a.createdAt-b.createdAt).slice(0,10);const el=document.getElementById('leaderboardRows');if(!items.length){el.innerHTML='<div class="board-empty">Topplistan är tom än. Räkna ut ditt GPA och spara resultatet för att bli först!</div>';return}el.innerHTML='<ol class="board-list">'+items.map((x,i)=>`<li class="board-row"><span class="rank">${i+1}</span><div><div class="board-name">${escapeHtml(x.name)}</div><div class="board-meta">${escapeHtml(x.year||'KTH')} · ${fmtShort(Number(x.hp)||0)} hp</div></div><span class="board-gpa">${fmt(Number(x.gpa))}</span></li>`).join('')+'</ol>'}
+function openLeaderboard(){renderLeaderboard();document.getElementById('leaderboardDialog').showModal()}
+function exportGrades(){const data=JSON.stringify({version:1,scale,grades,year},null,2);const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='kth-gpa-betyg.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function importGrades(file){if(!file)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);if(d.scale)scale={...DEFAULT_SCALE,...d.scale};if(d.grades)grades=d.grades;if(d.year&&PROGRAM[d.year])year=String(d.year);save();renderYear();renderScale();renderCourses();hint('Betygen har importerats.');window.scrollTo(0,0)}catch(e){hint('Filen gick inte att läsa.')}};rd.readAsText(file)}
+renderYear();renderScale();renderCourses();
+if(location.hash==='#resultat'&&calc().n)showResult();
 
-function load(key, fb){ try { const v = JSON.parse(localStorage.getItem(key)); return v == null ? fb : v; } catch(e){ return fb; } }
-let scale = {...DEFAULT_SCALE, ...load('kthGpaScale2', {})};
-let grades = load('kthGpaGrades', {});
-let year = String(load('kthGpaYear', '1'));
-
-function persist(){
-  try {
-    localStorage.setItem('kthGpaScale2', JSON.stringify(scale));
-    localStorage.setItem('kthGpaGrades', JSON.stringify(grades));
-    localStorage.setItem('kthGpaYear', JSON.stringify(year));
-    return true;
-  } catch(e){ return false; }
-}
-function hint(msg){
-  const el = document.getElementById('hint');
-  el.textContent = msg;
-  clearTimeout(hint.t);
-  hint.t = setTimeout(() => el.textContent = '', 2500);
-}
-function save(){ if (!persist()) hint('Kunde inte spara i webbläsaren. Använd Spara uppe till höger.'); }
-
-const fmt = (n, d=2) => (n == null || isNaN(n)) ? '–' : n.toFixed(d).replace('.', ',');
-const fmtShort = n => (n == null || isNaN(n)) ? '–' : String(Math.round(n * 100) / 100).replace('.', ',');
-const total = c => GRADES.reduce((s,g) => s + (c.dist[g] || 0), 0);
-const kthAvg = c => { const t = total(c); return t ? GRADES.reduce((s,g) => s + (c.dist[g] || 0) * scale[g], 0) / t : null; };
-
-function calc(){
-  const courses = PROGRAM[year].courses;
-  let pts = 0, hp = 0, n = 0, kPts = 0;
-  courses.forEach(c => {
-    const g = grades[c.code];
-    if (!g) return;
-    pts += scale[g] * c.hp; hp += c.hp; n++;
-    const k = kthAvg(c); if (k != null) kPts += k * c.hp;
-  });
-  return { gpa: hp ? pts / hp : null, kth: hp ? kPts / hp : null, hp, n,
-           totalHp: courses.reduce((s,c) => s + c.hp, 0), count: courses.length };
-}
-
-/* form */
-function renderYear(){
-  document.getElementById('yearSeg').innerHTML = Object.keys(PROGRAM).map(y =>
-    `<button class="${y===year?'on':''}" onclick="setYear('${y}')">${PROGRAM[y].title}</button>`).join('');
-}
-function setYear(y){ year = y; save(); renderYear(); renderCourses(); }
-
-function renderCourses(){
-  const courses = PROGRAM[year].courses;
-  const el = document.getElementById('courses');
-  if (!courses.length){
-    el.innerHTML = `<p class="empty">Kurserna för ${PROGRAM[year].title.toLowerCase()} läggs till senare.</p>`;
-    return;
-  }
-  el.innerHTML = courses.map(c => {
-    const g = grades[c.code];
-    return `<div class="course">
-      <div class="course-head">
-        <div class="course-name">${c.name} <small>/ ${c.code} · ${fmtShort(c.hp)} hp</small></div>
-        <div class="course-pts">${g ? fmtShort(scale[g]) : ''}</div>
-      </div>
-      <div class="grades" role="group" aria-label="Betyg för ${c.name}">
-        ${ORDER.map(gr => `<button class="${g===gr?'on':''}" aria-pressed="${g===gr}" onclick="pick('${c.code}','${gr}')">${gr}</button>`).join('')}
-      </div>
-    </div>`;
-  }).join('');
-}
-function pick(code, g){
-  if (grades[code] === g) delete grades[code]; else grades[code] = g;
-  save(); renderCourses();
-}
-function clearGrades(){
-  if (!Object.keys(grades).length) return;
-  if (!confirm('Rensa alla dina betyg?')) return;
-  grades = {}; save(); renderCourses();
-}
-
-/* scale */
-function renderScale(){
-  document.getElementById('scaleList').innerHTML = GRADES.map(g => `
-    <div class="scale-item"><b>${g}</b>
-      <input type="text" inputmode="decimal" aria-label="Värde för ${g}" value="${fmtShort(scale[g])}" onchange="setScale('${g}', this.value)">
-    </div>`).join('');
-}
-function setScale(g, v){
-  const n = parseFloat(String(v).replace(',', '.'));
-  if (!isNaN(n)) scale[g] = n;
-  save(); renderScale(); renderCourses();
-}
-
-/* result */
-function showResult(){
-  const r = calc();
-  if (!r.n){ hint('Välj betyg i minst en kurs först.'); return; }
-  document.getElementById('bigGpa').textContent = fmt(r.gpa);
-  document.getElementById('tCourses').innerHTML = `${r.n} <small>/${r.count}</small>`;
-  document.getElementById('tHp').innerHTML = `${fmtShort(r.hp)} <small>/${fmtShort(r.totalHp)}</small>`;
-  document.getElementById('tKth').textContent = fmt(r.kth);
-  const diff = r.gpa - r.kth;
-  document.getElementById('tKthText').textContent = r.kth == null ? '' :
-    `Om du hade fått kursernas snittbetyg i samma kurser. Du ligger ${fmt(Math.abs(diff))} ${diff >= 0 ? 'över' : 'under'} snittet.`;
-  document.getElementById('cmpRows').innerHTML =
-    `<div class="cmp-row head"><div>Kurs</div><div class="num">Ditt</div><div class="num">KTH-snitt</div></div>` +
-    PROGRAM[year].courses.map(c => {
-      const g = grades[c.code];
-      return `<div class="cmp-row"><div>${c.name}</div>
-        <div class="num"><span class="badge ${g?'':'none'}">${g || '–'}</span></div>
-        <div class="num">${fmt(kthAvg(c))}</div></div>`;
-    }).join('');
-  document.getElementById('formView').style.display = 'none';
-  document.getElementById('resultView').classList.add('show');
-  document.getElementById('shareBtn').classList.add('blue');
-  history.replaceState(null, '', '#resultat');
-  window.scrollTo(0, 0);
-}
-function showForm(){
-  document.getElementById('resultView').classList.remove('show');
-  document.getElementById('formView').style.display = '';
-  document.getElementById('shareBtn').classList.remove('blue');
-  history.replaceState(null, '', location.pathname);
-  window.scrollTo(0, 0);
-}
-
-/* export / import */
-function exportGrades(){
-  const data = JSON.stringify({ version:1, scale, grades, year }, null, 2);
-  const url = URL.createObjectURL(new Blob([data], {type:'application/json'}));
-  const a = document.createElement('a');
-  a.href = url; a.download = 'kth-gpa-betyg.json';
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-function importGrades(file){
-  if (!file) return;
-  const rd = new FileReader();
-  rd.onload = () => {
-    try {
-      const d = JSON.parse(rd.result);
-      if (d.scale) scale = {...DEFAULT_SCALE, ...d.scale};
-      if (d.grades) grades = d.grades;
-      if (d.year && PROGRAM[d.year]) year = String(d.year);
-      save(); renderYear(); renderScale(); renderCourses();
-      hint('Betygen är importerade.');
-      window.scrollTo(0, 0);
-    } catch(e){ hint('Filen gick inte att läsa.'); }
-  };
-  rd.readAsText(file);
-}
-
-renderYear(); renderScale(); renderCourses();
-if (location.hash === '#resultat' && calc().n) showResult();
 </script>
 </body>
 </html>
