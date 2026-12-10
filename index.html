@@ -20,13 +20,15 @@ footer{max-width:1040px;margin:0 auto;padding:0 24px 28px;font-size:10px;color:#
 dialog{border:1px solid #cfd9de;border-radius:6px;padding:0;width:min(500px,calc(100% - 28px));max-height:85vh;box-shadow:0 12px 40px #17253024;color:var(--ink)}dialog::backdrop{background:#202a3388}dialog[open]{position:fixed;inset:0;margin:auto}.dialog-head{display:flex;justify-content:space-between;align-items:flex-start;padding:18px 18px 12px}.dialog-head h2{font-size:17px;letter-spacing:-.2px;font-weight:650}.dialog-head p{font-size:11px;color:var(--muted);margin-top:3px}.icon-btn{border:1px solid var(--line);background:#fff;border-radius:3px;width:29px;height:29px;font-size:16px;color:#65717a}.dialog-body{padding:0 18px 18px}.field-label{display:block;font-size:11px;font-weight:650;margin-bottom:5px}.name-input{width:100%;border:1px solid #cfd9de;border-radius:3px;padding:10px;font-size:13px;outline:none}.name-input:focus{border-color:#5a8aa5;box-shadow:0 0 0 2px #005b8f20}.privacy-note{font-size:10px;line-height:1.5;color:var(--muted);margin:9px 0 13px}.dialog-actions{display:flex;gap:7px;justify-content:flex-end}.board-list{list-style:none;display:grid;gap:0}.board-row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:9px;padding:9px 4px;border-bottom:1px solid #e8edef}.board-row:first-child{border-top:1px solid #e8edef}.rank{width:24px;height:24px;border:1px solid #d9e0e4;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:650;color:#5b6870}.board-row:nth-child(1) .rank{border-color:#c1a977;color:#795b1c}.board-name{font-weight:600;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.board-meta{font-size:10px;color:var(--muted)}.board-gpa{font-size:14px;font-weight:650;color:var(--blue);font-variant-numeric:tabular-nums}.board-empty{padding:18px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:3px}
 @media(max-width:720px){.top{padding:14px 17px}.wrap{padding:14px 16px 54px}.result{padding:19px 16px 54px}.result-grid{grid-template-columns:1fr}.score-card{min-height:150px}.hero{min-height:240px;padding:28px 24px;background-position:60% center}.selection-card{padding:14px}.selection-top{align-items:flex-start;flex-direction:column}.selection-top>div:last-child{width:100%;justify-content:space-between!important}.seg{flex:1}.seg button{flex:1;padding:8px 6px}.progress-track{max-width:120px}.course{grid-template-columns:1fr;gap:10px;padding:13px 14px}.course-head{align-items:flex-start}.grades button{height:34px}.action-card{padding:12px;position:static}.article{margin-top:30px}.nav-actions{gap:8px}}
 @media(max-width:430px){.top{padding:12px}.logo{font-size:12px;gap:8px}.brand-kth{font-size:15px}.nav-actions{gap:6px}.pill{padding:7px 9px;font-size:10px}.hero{min-height:225px;padding:24px 18px;background-position:62% center}.hero h1{font-size:32px}.hero p{font-size:12px;max-width:300px}.course-name{font-size:12px}.grades{gap:3px}.grades button{height:32px;font-size:10px}.action-card{padding:11px}.action-note{font-size:10px}.cta{padding:9px 11px;font-size:11px}.tile{padding:12px}.tile .v{font-size:21px}.cmp{padding:13px}.cmp-row{grid-template-columns:minmax(0,1fr) 42px 60px;gap:5px}.scale-list{grid-template-columns:repeat(4,1fr)}}
+
+.track-picker{padding:12px 0;border-top:1px solid #e8edef;margin-top:2px}.track-title{font-size:11px;font-weight:700;margin-bottom:7px}.track-buttons{display:flex;flex-wrap:wrap;gap:6px}.track-option{border:1px solid var(--line);background:#fff;border-radius:3px;padding:7px 10px;color:#52616c;font-size:11px;font-weight:600;text-align:left}.track-option:hover{border-color:#9aafbb;background:#f5f8f9}.track-option.on{background:#e8f1f5;border-color:#7597aa;color:#004d75;box-shadow:inset 0 0 0 1px #7597aa}.course-note{margin:0 0 10px;padding:10px 12px;border:1px solid #d9e0e4;border-left:3px solid #7597aa;background:#f4f7f8;color:#42545f;font-size:11px}.track-picker[hidden],.course-note[hidden]{display:none}
 </style>
 </head>
 <body>
 
 <header class="top"><a class="logo" href="#" onclick="showForm();return false"><span class="brand-kth">KTH</span><span class="logo-divider" aria-hidden="true"></span><span>GPA-kalkylator</span></a><nav class="nav-actions" aria-label="Verktyg"><button class="pill" onclick="openLeaderboard()">Topplista</button><button class="pill" id="shareBtn" onclick="exportGrades()">Exportera betyg</button></nav></header>
 
-<main class="wrap" id="formView"><section class="hero"><div class="eyebrow">KTH · Industriell ekonomi</div><h1>GPA-kalkylator</h1><p>Välj betyg för kurserna du har läst. Ditt viktade snitt jämförs med KTH:s kursstatistik.</p></section><section class="card selection-card" aria-label="Välj årskurs"><div class="selection-top"><div><div class="selection-label">Välj årskurs</div><div class="selection-help">Dina val sparas automatiskt i den här webbläsaren.</div></div><div style="display:flex;align-items:center;gap:7px"><div class="seg" id="yearSeg" role="group" aria-label="Årskurs"></div><button class="link-btn" onclick="clearGrades()">Rensa val</button></div></div><div class="progress"><div class="progress-copy" id="progressText">Välj betyg för att komma igång</div><div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div></div></section><div class="course-list" id="courses"></div><section class="card action-card"><div class="action-note"><b id="actionCount">Inga betyg valda än</b>Du kan ändra dina val när som helst.</div><button class="cta" onclick="showResult()">Visa mitt GPA <span aria-hidden="true">→</span></button></section><div class="hint" id="hint" role="status" aria-live="polite"></div><section class="article" id="las-mer"><h2>Så fungerar beräkningen</h2><p>GPA är ett viktat snitt: kurser med fler högskolepoäng påverkar resultatet mer. Bara kurser där du har valt ett betyg räknas med.</p><h3>Poäng per betyg</h3><p>Ändra skalan om du vill använda en egen betygsvärdering. Standard: A = 5,0 och E = 3,0.</p><div class="scale-list" id="scaleList"></div><h3>Formel</h3><div class="formula">GPA = summan av (betygsvärde × högskolepoäng) / summan av högskolepoäng</div><details class="faq"><summary>Var kommer KTH-snittet ifrån?</summary><p>Från KTH:s sida Kursens utveckling. För varje kurs används det senaste kurstillfället där CINEK står som obligatoriskt program. Snittet gäller hela kurstillfället, inte bara din årskull.</p></details><details class="faq"><summary>Var sparas mina betyg?</summary><p>Dina betyg sparas automatiskt lokalt i webbläsaren. Använd Exportera betyg för att ta med dem till en annan enhet.</p></details><p class="src">Kursdata från KTH:s kursutveckling. Inte en officiell KTH-tjänst.</p><p style="margin-top:12px"><button class="pill" onclick="document.getElementById('importFile').click()">Importera betygsfil</button></p><input type="file" id="importFile" accept="application/json" style="display:none" onchange="importGrades(this.files[0])"></section></main>
+<main class="wrap" id="formView"><section class="hero"><div class="eyebrow">KTH · Industriell ekonomi</div><h1>GPA-kalkylator</h1><p>Börja med att välja årskurs och teknikinriktning. Kalkylatorn visar rätt kurser och räknar ut ditt HP-viktade GPA.</p></section><section class="card selection-card" aria-label="Välj årskurs och inriktning"><div class="selection-top"><div><div class="selection-label">Vilken årskurs går du i?</div><div class="selection-help">Välj först årskurs, sedan eventuell teknikinriktning. Dina betyg sparas automatiskt i den här webbläsaren.</div></div><div style="display:flex;align-items:center;gap:7px"><div class="seg" id="yearSeg" role="group" aria-label="Årskurs"></div><button class="link-btn" onclick="clearGrades()">Rensa val</button></div></div><div class="track-picker" id="trackPicker" hidden><div class="track-title">Vilken teknikinriktning läser du?</div><div class="track-buttons" id="trackButtons" role="group" aria-label="Teknikinriktning"></div></div><div class="progress"><div class="progress-copy" id="progressText">Välj årskurs för att komma igång</div><div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div></div></section><div class="course-note" id="courseNote" hidden></div><div class="course-list" id="courses"></div><section class="card action-card"><div class="action-note"><b id="actionCount">Välj årskurs för att komma igång</b>Du kan ändra dina val när som helst.</div><button class="cta" onclick="showResult()">Visa mitt GPA <span aria-hidden="true">→</span></button></section><div class="hint" id="hint" role="status" aria-live="polite"></div><section class="article" id="las-mer"><h2>Så fungerar beräkningen</h2><p>GPA är ett viktat snitt: kurser med fler högskolepoäng påverkar resultatet mer. Bara kurser där du har valt ett betyg räknas med.</p><h3>Poäng per betyg</h3><p>Ändra skalan om du vill använda en egen betygsvärdering. Standard: A = 5,0 och E = 3,0.</p><div class="scale-list" id="scaleList"></div><h3>Formel</h3><div class="formula">GPA = summan av (betygsvärde × högskolepoäng) / summan av högskolepoäng</div><details class="faq"><summary>Var kommer KTH-snittet ifrån?</summary><p>Från KTH:s sida Kursens utveckling. För varje kurs används det senaste kurstillfället där CINEK står som obligatoriskt program. Snittet gäller hela kurstillfället, inte bara din årskull.</p></details><details class="faq"><summary>Var sparas mina betyg?</summary><p>Dina betyg sparas automatiskt lokalt i webbläsaren. Använd Exportera betyg för att ta med dem till en annan enhet.</p></details><p class="src">Kursdata från KTH:s kursutveckling. Inte en officiell KTH-tjänst.</p><p style="margin-top:12px"><button class="pill" onclick="document.getElementById('importFile').click()">Importera betygsfil</button></p><input type="file" id="importFile" accept="application/json" style="display:none" onchange="importGrades(this.files[0])"></section></main>
 
 <section class="result" id="resultView" aria-live="polite"><div class="result-heading"><div class="eyebrow">Resultat · KTH Industriell ekonomi</div><h1>Ditt GPA</h1><p>Ditt GPA baserat på dina valda kurser och betyg.</p></div><div class="result-grid"><div class="card score-card"><div class="big-label">DITT GPA</div><div class="big" id="bigGpa">–</div><div class="big-actions"><button class="pill primary" onclick="openSaveDialog()">Spara till topplistan</button><button class="pill" onclick="showForm()">Ändra betyg</button></div></div><div class="tiles"><div class="tile"><div class="t">Betygsatta kurser</div><div class="v" id="tCourses">0</div></div><div class="tile green"><div class="t">Högskolepoäng</div><div class="v" id="tHp">0</div></div><div class="tile sky"><div class="t">KTH-snitt för samma kurser</div><div class="v" id="tKth">–</div><p id="tKthText"></p></div></div><div class="card cmp"><h2>Jämförelse per kurs</h2><div class="sub">Dina betyg jämfört med kursens KTH-snitt.</div><div id="cmpRows"></div></div></div><div class="result-bottom"><button class="pill" onclick="openLeaderboard()">Visa topplistan</button><button class="pill" onclick="exportGrades()">Exportera betyg</button></div></section>
 <footer>Kursdata från KTH:s kursutveckling. Inte en officiell KTH-tjänst.</footer>
@@ -37,9 +39,9 @@ dialog{border:1px solid #cfd9de;border-radius:6px;padding:0;width:min(500px,calc
 const ORDER = ['F','FX','E','D','C','B','A'];
 const GRADES = ['A','B','C','D','E','FX','F'];
 const DEFAULT_SCALE = {A:5,B:4.5,C:4,D:3.5,E:3,FX:0,F:0};
-
+const noStats = {};
 const PROGRAM = {
-  1: { title:'Årskurs 1', courses: [
+  1: { title:'Årskurs 1', tracks: { common: { title:'Gemensamma kurser', courses: [
     { code:'SF1625', name:'Envariabelanalys', hp:7.5, dist:{A:70,B:40,C:40,D:30,E:23,FX:0,F:0} },
     { code:'DD1317', name:'Programmeringsteknik', hp:7.5, dist:{A:60,B:27,C:10,D:0,E:5,FX:0,F:0} },
     { code:'ME1314', name:'Introduktion till industriell ekonomi', hp:9, dist:{A:101,B:43,C:11,D:4,E:0,FX:0,F:0} },
@@ -48,39 +50,136 @@ const PROGRAM = {
     { code:'SG1109', name:'Mekanik', hp:8, dist:{A:23,B:41,C:38,D:17,E:0,FX:0,F:0} },
     { code:'ME1306', name:'Industriell projektledning för I', hp:7.5, dist:{A:36,B:77,C:30,D:0,E:0,FX:0,F:0} },
     { code:'ME1315', name:'Industriell marknadsföring för I', hp:6, dist:{A:63,B:93,C:15,D:0,E:0,FX:0,F:0} }
-  ]},
-  2: { title:'Årskurs 2', courses: [] },
-  3: { title:'Årskurs 3', courses: [] }
+  ] } } },
+  2: { title:'Årskurs 2', tracks: {
+    DTOI: { title:'Datateknik (DTOI)', note:'För kull 21 och senare har DH1620 ersatts av DH1623. Den som väljer masterspåret Interaktion och visualisering (IAVN) ska även läsa DH1624 senast år 4.', courses:[
+      {code:'ME1308',name:'Industriell verksamhetsledning för I',hp:6,dist:noStats},
+      {code:'ME1309',name:'Industriell ekonomistyrning för I',hp:6,dist:noStats},
+      {code:'SF1545',name:'Numeriska metoder, grundkurs',hp:6,dist:noStats},
+      {code:'SF1633',name:'Differentialekvationer I',hp:6,dist:noStats},
+      {code:'SF1918',name:'Sannolikhetsteori och statistik',hp:6,dist:noStats},
+      {code:'DD1320',name:'Tillämpad datalogi',hp:6,dist:noStats},
+      {code:'DH1623',name:'Människa-datorinteraktion, grundläggande teori',hp:4.5,dist:noStats},
+      {code:'EP1200',name:'Introduktion till datorsystemteknik',hp:6,dist:noStats},
+      {code:'ME1316',name:'Kvantitativ affärs- och verksamhetsanalys',hp:6,dist:noStats},
+      {code:'SK1110',name:'Elektromagnetism och vågrörelselära',hp:7.5,dist:noStats}
+    ]},
+    EHUI: { title:'Energisystem och hållbar utveckling (EHUI)', courses:[
+      {code:'ME1308',name:'Industriell verksamhetsledning för I',hp:6,dist:noStats},
+      {code:'ME1309',name:'Industriell ekonomistyrning för I',hp:6,dist:noStats},
+      {code:'SF1545',name:'Numeriska metoder, grundkurs',hp:6,dist:noStats},
+      {code:'SF1633',name:'Differentialekvationer I',hp:6,dist:noStats},
+      {code:'SF1918',name:'Sannolikhetsteori och statistik',hp:6,dist:noStats},
+      {code:'ME1316',name:'Kvantitativ affärs- och verksamhetsanalys',hp:6,dist:noStats},
+      {code:'MJ1112',name:'Tillämpad termodynamik',hp:9,dist:noStats},
+      {code:'MJ1145',name:'Energisystem',hp:7.5,dist:noStats},
+      {code:'SK1110',name:'Elektromagnetism och vågrörelselära',hp:7.5,dist:noStats}
+    ]},
+    PPUI: { title:'Produkt- och produktionsutveckling (PPUI)', note:'Från CINEK-kull 20 har den här teknikinriktningen ersatts av Produktframtagning (PFRI).', courses:[
+      {code:'ME1308',name:'Industriell verksamhetsledning för I',hp:6,dist:noStats},
+      {code:'ME1309',name:'Industriell ekonomistyrning för I',hp:6,dist:noStats},
+      {code:'SF1545',name:'Numeriska metoder, grundkurs',hp:6,dist:noStats},
+      {code:'SF1633',name:'Differentialekvationer I',hp:6,dist:noStats},
+      {code:'SF1918',name:'Sannolikhetsteori och statistik',hp:6,dist:noStats},
+      {code:'ME1316',name:'Kvantitativ affärs- och verksamhetsanalys',hp:6,dist:noStats},
+      {code:'MF1039',name:'Design och produktframtagning, komponenter',hp:6,dist:noStats},
+      {code:'MG1028',name:'Grundläggande 3D-CAD',hp:1.5,dist:noStats},
+      {code:'MF1016',name:'Elektroteknik',hp:9,dist:noStats},
+      {code:'SK1110',name:'Elektromagnetism och vågrörelselära',hp:7.5,dist:noStats}
+    ]},
+    TMAI: { title:'Tillämpad matematik (TMAI)', courses:[
+      {code:'ME1308',name:'Industriell verksamhetsledning för I',hp:6,dist:noStats},
+      {code:'ME1309',name:'Industriell ekonomistyrning för I',hp:6,dist:noStats},
+      {code:'SF1545',name:'Numeriska metoder, grundkurs',hp:6,dist:noStats},
+      {code:'SF1633',name:'Differentialekvationer I',hp:6,dist:noStats},
+      {code:'SF1918',name:'Sannolikhetsteori och statistik',hp:6,dist:noStats},
+      {code:'DD1320',name:'Tillämpad datalogi',hp:6,dist:noStats},
+      {code:'ME1316',name:'Kvantitativ affärs- och verksamhetsanalys',hp:6,dist:noStats},
+      {code:'SF1861',name:'Optimeringslära',hp:6,dist:noStats},
+      {code:'SF1926',name:'Markovprocesser med tillämpningar',hp:4.5,dist:noStats}
+    ]}
+  }},
+  3: { title:'Årskurs 3', tracks: {
+    DTOI: { title:'Datateknik (DTOI)', courses:[
+      {code:'DD1380',name:'Javaprogrammering för Pythonprogrammerare',hp:1.5,dist:noStats},
+      {code:'ME1311',name:'Finansiering',hp:6,dist:noStats},
+      {code:'DD1385',name:'Programutvecklingsteknik',hp:6,dist:noStats},
+      {code:'DD1418',name:'Språkteknologi med introduktion till maskininlärning',hp:6,dist:noStats},
+      {code:'ME1310',name:'Nationalekonomi för I',hp:6,dist:noStats},
+      {code:'DD1386',name:'Internetprogrammering',hp:7.5,dist:noStats},
+      {code:'DA151X',name:'Examensarbete i datateknik och industriell ekonomi, grundnivå',hp:15,dist:noStats},
+      {code:'ME1317',name:'Personal- och arbetsledning',hp:6,dist:noStats},
+      {code:'DD1334',name:'Databasteknik',hp:6,dist:noStats}
+    ]},
+    EHUI: { title:'Energisystem och hållbar utveckling (EHUI)', courses:[
+      {code:'ME1311',name:'Finansiering',hp:6,dist:noStats},
+      {code:'MF1017',name:'Elektroteknik',hp:6,dist:noStats},
+      {code:'MJ1141',name:'Energisystem och hållbar utveckling',hp:9,dist:noStats},
+      {code:'ME1310',name:'Nationalekonomi för I',hp:6,dist:noStats},
+      {code:'EG2240',name:'Systemplanering',hp:6,dist:noStats},
+      {code:'MJ148X',name:'Examensarbete i Energisystem, hållbar utveckling och industriell ekonomi, grundnivå',hp:15,dist:noStats},
+      {code:'ME1317',name:'Personal- och arbetsledning',hp:6,dist:noStats},
+      {code:'MJ1401',name:'Värmeöverföring',hp:6,dist:noStats}
+    ]},
+    PPUI: { title:'Produkt- och produktionsutveckling (PPUI)', note:'Examensarbetena under villkorligt valfria kurser är alternativ. Välj högst ett av dem så att högskolepoängen inte dubbelräknas.', courses:[
+      {code:'ME1311',name:'Finansiering',hp:6,dist:noStats},
+      {code:'MG1026',name:'Tillverkningsteknik',hp:6,dist:noStats},
+      {code:'DD1320',name:'Tillämpad datalogi',hp:6,dist:noStats},
+      {code:'DD1324',name:'Tillämpad programmering och datalogi, del 2',hp:3,dist:noStats},
+      {code:'EL1010',name:'Reglerteknik, allmän kurs',hp:6,dist:noStats},
+      {code:'ME1310',name:'Nationalekonomi för I',hp:6,dist:noStats},
+      {code:'MG1002',name:'Automatiseringsteknik',hp:6,dist:noStats},
+      {code:'ME1317',name:'Personal- och arbetsledning',hp:6,dist:noStats},
+      {code:'MF134X',name:'Examensarbete inom produktframtagning och industriell ekonomi, grundnivå',hp:15,dist:noStats,choiceGroup:'examensarbete'},
+      {code:'MG115X',name:'Examensarbete inom produktframtagning och industriell ekonomi, grundnivå',hp:15,dist:noStats,choiceGroup:'examensarbete'}
+    ]}
+  }}
 };
 const BOARD_KEY='kthGpaLeaderboard';
 function load(key,fb){try{const v=JSON.parse(localStorage.getItem(key));return v==null?fb:v}catch(e){return fb}}
-let scale={...DEFAULT_SCALE,...load('kthGpaScale2',{})};let grades=load('kthGpaGrades',{});let year=String(load('kthGpaYear','1'));let currentResult=null;
-function persist(){try{localStorage.setItem('kthGpaScale2',JSON.stringify(scale));localStorage.setItem('kthGpaGrades',JSON.stringify(grades));localStorage.setItem('kthGpaYear',JSON.stringify(year));return true}catch(e){return false}}
+let scale={...DEFAULT_SCALE,...load('kthGpaScale2',{})};
+let grades=load('kthGpaGrades',{});
+let year=String(load('kthGpaYear',''));
+if(!PROGRAM[year])year='';
+let tracks=load('kthGpaTracks',{});
+if(!tracks||typeof tracks!=='object'||Array.isArray(tracks))tracks={};
+let currentResult=null;
+function persist(){try{localStorage.setItem('kthGpaScale2',JSON.stringify(scale));localStorage.setItem('kthGpaGrades',JSON.stringify(grades));localStorage.setItem('kthGpaYear',JSON.stringify(year));localStorage.setItem('kthGpaTracks',JSON.stringify(tracks));return true}catch(e){return false}}
 function hint(msg){const el=document.getElementById('hint');el.textContent=msg;clearTimeout(hint.t);hint.t=setTimeout(()=>el.textContent='',3500)}
 function save(){if(!persist())hint('Kunde inte spara i webbläsaren. Exportera dina betyg som fil.')}
-const fmt=(n,d=2)=>(n==null||isNaN(n))?'–':n.toFixed(d).replace('.',',');const fmtShort=n=>(n==null||isNaN(n))?'–':String(Math.round(n*100)/100).replace('.',',');const total=c=>GRADES.reduce((s,g)=>s+(c.dist[g]||0),0);const kthAvg=c=>{const t=total(c);return t?GRADES.reduce((s,g)=>s+(c.dist[g]||0)*scale[g],0)/t:null};
-function calc(){const courses=PROGRAM[year].courses;let pts=0,hp=0,n=0,kPts=0;courses.forEach(c=>{const g=grades[c.code];if(!g)return;pts+=scale[g]*c.hp;hp+=c.hp;n++;const k=kthAvg(c);if(k!=null)kPts+=k*c.hp});return{gpa:hp?pts/hp:null,kth:hp?kPts/hp:null,hp,n,totalHp:courses.reduce((s,c)=>s+c.hp,0),count:courses.length}}
-function renderYear(){document.getElementById('yearSeg').innerHTML=Object.keys(PROGRAM).map(y=>`<button type="button" class="${y===year?'on':''}" aria-pressed="${y===year}" onclick="setYear('${y}')">${PROGRAM[y].title}</button>`).join('')}
-function setYear(y){year=String(y);save();renderYear();renderCourses()}
-function renderCourses(){const courses=PROGRAM[year].courses;const el=document.getElementById('courses');if(!courses.length){el.innerHTML=`<p class="empty">Kurserna för ${PROGRAM[year].title.toLowerCase()} läggs till senare.</p>`;updateProgress();return}el.innerHTML=courses.map(c=>{const g=grades[c.code];return`<article class="course"><div class="course-head"><div class="course-name">${c.name}<small>${c.code} · ${fmtShort(c.hp)} hp</small></div><div class="course-pts">${g?`${fmtShort(scale[g])} poäng`:''}</div></div><div class="grades" role="group" aria-label="Betyg för ${c.name}">${ORDER.map(gr=>`<button type="button" class="${g===gr?'on':''}" aria-label="${gr}" aria-pressed="${g===gr}" onclick="pick('${c.code}','${gr}')">${gr}</button>`).join('')}</div></article>`}).join('');updateProgress()}
-function updateProgress(){const cs=PROGRAM[year].courses;const n=cs.filter(c=>grades[c.code]).length;const pct=cs.length?Math.round(n/cs.length*100):0;document.getElementById('progressText').innerHTML=n?`<b>${n} av ${cs.length}</b> kurser betygsatta`: 'Välj betyg för att komma igång';document.getElementById('progressFill').style.width=pct+'%';document.getElementById('actionCount').textContent=n?`${n} ${n===1?'kurs':'kurser'} betygsatta`:'Inga betyg valda än';}
-function pick(code,g){if(grades[code]===g)delete grades[code];else grades[code]=g;save();renderCourses()}
+const fmt=(n,d=2)=>(n==null||isNaN(n))?'–':n.toFixed(d).replace('.',',');
+const fmtShort=n=>(n==null||isNaN(n))?'–':String(Math.round(n*100)/100).replace('.',',');
+const total=c=>GRADES.reduce((s,g)=>s+((c.dist||{})[g]||0),0);
+const kthAvg=c=>{const t=total(c);return t?GRADES.reduce((s,g)=>s+((c.dist||{})[g]||0)*scale[g],0)/t:null};
+function currentTrack(){return year==='1'?'common':(tracks[year]||'')}
+function currentData(){return year&&PROGRAM[year]?PROGRAM[year].tracks[currentTrack()]||null:null}
+function currentCourses(){return currentData()?.courses||[]}
+function trackName(y=year,key=currentTrack()){return PROGRAM[y]?.tracks[key]?.title||(y==='1'?'Gemensamma kurser':'')}
+function renderYear(){document.getElementById('yearSeg').innerHTML=Object.keys(PROGRAM).map(y=>`<button type="button" class="${y===year?'on':''}" aria-pressed="${y===year}" onclick="setYear('${y}')">${PROGRAM[y].title.replace('Årskurs ','')}:an</button>`).join('');renderTrackPicker()}
+function renderTrackPicker(){const picker=document.getElementById('trackPicker');const options=PROGRAM[year]?.tracks||{};const needsTrack=year&&year!=='1';picker.hidden=!needsTrack;if(!needsTrack)return;document.getElementById('trackButtons').innerHTML=Object.entries(options).map(([key,value])=>`<button type="button" class="track-option ${tracks[year]===key?'on':''}" aria-pressed="${tracks[year]===key}" onclick="setTrack('${key}')">${value.title}</button>`).join('')}
+function setYear(y){if(!PROGRAM[y])return;year=String(y);save();renderYear();renderCourses()}
+function setTrack(key){if(!PROGRAM[year]?.tracks[key])return;tracks[year]=key;save();renderYear();renderCourses()}
+function expectedCount(courses){return courses.filter(c=>!c.choiceGroup).length+new Set(courses.filter(c=>c.choiceGroup).map(c=>c.choiceGroup)).size}
+function expectedHp(courses){let hp=courses.filter(c=>!c.choiceGroup).reduce((s,c)=>s+c.hp,0);for(const group of new Set(courses.filter(c=>c.choiceGroup).map(c=>c.choiceGroup))){const options=courses.filter(c=>c.choiceGroup===group);const selected=options.find(c=>grades[c.code]);hp+=(selected||options[0]).hp}return hp}
+function renderCourses(){const courses=currentCourses();const el=document.getElementById('courses');const note=document.getElementById('courseNote');if(!year){note.hidden=true;note.textContent='';el.innerHTML='<p class="empty">Välj årskurs ovan så visar vi rätt kurser.</p>';updateProgress();return}if(year!=='1'&&!currentData()){note.hidden=true;note.textContent='';el.innerHTML='<p class="empty">Välj din teknikinriktning ovan så visas kurslistan.</p>';updateProgress();return}const program=currentData();const notes=[program?.note,...(courses.some(c=>c.choiceGroup)?['Välj högst en kurs bland de villkorligt valfria alternativen.']:[])].filter(Boolean);note.hidden=!notes.length;note.textContent=notes.join(' ');if(!courses.length){el.innerHTML='<p class="empty">Det finns inga kurser för det här valet ännu.</p>';updateProgress();return}el.innerHTML=courses.map(c=>{const g=grades[c.code];return`<article class="course"><div class="course-head"><div class="course-name">${c.name}<small>${c.code} · ${fmtShort(c.hp)} hp${c.choiceGroup?' · villkorligt valfri':''}</small></div><div class="course-pts">${g?`${fmtShort(scale[g])} poäng`:''}</div></div><div class="grades" role="group" aria-label="Betyg för ${c.name}">${ORDER.map(gr=>`<button type="button" class="${g===gr?'on':''}" aria-label="${gr}" aria-pressed="${g===gr}" onclick="pick('${c.code}','${gr}')">${gr}</button>`).join('')}</div></article>`}).join('');updateProgress()}
+function updateProgress(){const cs=currentCourses();const n=cs.filter(c=>grades[c.code]).length;const expected=expectedCount(cs);let label='Välj årskurs för att komma igång';if(year&&year!=='1'&&!currentData())label='Välj teknikinriktning för att se kurserna';else if(year)label=n?`<b>${n} av ${expected}</b> kurser betygsatta`:'Välj betyg för att komma igång';const pct=expected?Math.min(100,Math.round(n/expected*100)):0;document.getElementById('progressText').innerHTML=label;document.getElementById('progressFill').style.width=pct+'%';document.getElementById('actionCount').textContent=n?`${n} ${n===1?'kurs':'kurser'} betygsatta`:year?'Inga betyg valda än':'Välj årskurs för att komma igång';}
+function pick(code,g){const course=currentCourses().find(c=>c.code===code);if(!course)return;if(grades[code]===g)delete grades[code];else{if(course.choiceGroup)currentCourses().filter(c=>c.choiceGroup===course.choiceGroup&&c.code!==code).forEach(c=>delete grades[c.code]);grades[code]=g}save();renderCourses()}
 function clearGrades(){if(!Object.keys(grades).length)return;if(!confirm('Rensa alla sparade betyg?'))return;grades={};save();renderCourses()}
 function renderScale(){document.getElementById('scaleList').innerHTML=GRADES.map(g=>`<div class="scale-item"><b>${g}</b><input type="text" inputmode="decimal" aria-label="Värde för ${g}" value="${fmtShort(scale[g])}" onchange="setScale('${g}',this.value)"></div>`).join('')}
 function setScale(g,v){const n=parseFloat(String(v).replace(',','.'));if(!isNaN(n))scale[g]=n;save();renderScale();renderCourses()}
-function showResult(){const r=calc();if(!r.n){hint('Välj betyg för minst en kurs först.');return}currentResult={...r,year};document.getElementById('bigGpa').textContent=fmt(r.gpa);document.getElementById('tCourses').innerHTML=`${r.n} <small>/ ${r.count}</small>`;document.getElementById('tHp').innerHTML=`${fmtShort(r.hp)} <small>/ ${fmtShort(r.totalHp)} hp</small>`;document.getElementById('tKth').textContent=fmt(r.kth);const diff=r.gpa-r.kth;document.getElementById('tKthText').textContent=r.kth==null?'':`Du ligger ${fmt(Math.abs(diff))} ${diff>=0?'över':'under'} snittet för de här kurserna.`;document.getElementById('cmpRows').innerHTML=`<div class="cmp-row head"><div>Kurs</div><div class="num">Ditt</div><div class="num">KTH-snitt</div></div>`+PROGRAM[year].courses.map(c=>{const g=grades[c.code];return`<div class="cmp-row"><div>${c.name}</div><div class="num"><span class="badge ${g?'':'none'}">${g||'–'}</span></div><div class="num">${fmt(kthAvg(c))}</div></div>`}).join('');document.getElementById('formView').style.display='none';document.getElementById('resultView').classList.add('show');document.getElementById('shareBtn').classList.add('primary');history.replaceState(null,'','#resultat');window.scrollTo(0,0)}
+function calc(){const courses=currentCourses();let pts=0,hp=0,n=0,kPts=0,kHp=0;courses.forEach(c=>{const g=grades[c.code];if(!g)return;pts+=scale[g]*c.hp;hp+=c.hp;n++;const k=kthAvg(c);if(k!=null){kPts+=k*c.hp;kHp+=c.hp}});return{gpa:hp?pts/hp:null,kth:kHp?kPts/kHp:null,hp,n,totalHp:expectedHp(courses),count:expectedCount(courses)}}
+function showResult(){const r=calc();if(!year){hint('Välj årskurs först.');return}if(year!=='1'&&!currentData()){hint('Välj teknikinriktning först.');return}if(!r.n){hint('Välj betyg för minst en kurs först.');return}currentResult={...r,year,track:currentTrack()};document.getElementById('bigGpa').textContent=fmt(r.gpa);document.getElementById('tCourses').innerHTML=`${r.n} <small>/ ${r.count}</small>`;document.getElementById('tHp').innerHTML=`${fmtShort(r.hp)} <small>/ ${fmtShort(r.totalHp)} hp</small>`;document.getElementById('tKth').textContent=fmt(r.kth);const diff=r.gpa-r.kth;document.getElementById('tKthText').textContent=r.kth==null?'KTH-snitt saknas för det här kursunderlaget.':`Du ligger ${fmt(Math.abs(diff))} ${diff>=0?'över':'under'} snittet för de här kurserna.`;document.getElementById('cmpRows').innerHTML=`<div class="cmp-row head"><div>Kurs</div><div class="num">Ditt</div><div class="num">KTH-snitt</div></div>`+currentCourses().map(c=>{const g=grades[c.code];return`<div class="cmp-row"><div>${c.name}</div><div class="num"><span class="badge ${g?'':'none'}">${g||'–'}</span></div><div class="num">${fmt(kthAvg(c))}</div></div>`}).join('');document.querySelector('.result-heading .eyebrow').textContent=`Resultat · ${PROGRAM[year].title}${year!=='1'?' · '+trackName(year,currentResult.track):''}`;document.getElementById('formView').style.display='none';document.getElementById('resultView').classList.add('show');document.getElementById('shareBtn').classList.add('primary');history.replaceState(null,'','#resultat');window.scrollTo(0,0)}
 function showForm(){document.getElementById('resultView').classList.remove('show');document.getElementById('formView').style.display='';document.getElementById('shareBtn').classList.remove('primary');history.replaceState(null,'',location.pathname);window.scrollTo(0,0)}
 function openSaveDialog(){if(!currentResult){hint('Räkna ut ditt GPA först.');return}const dlg=document.getElementById('saveDialog');dlg.showModal();setTimeout(()=>document.getElementById('playerName').focus(),50)}
 function readBoard(){const b=load(BOARD_KEY,[]);return Array.isArray(b)?b.filter(x=>x&&typeof x.name==='string'&&Number.isFinite(Number(x.gpa))):[]}
-function saveScore(){if(!currentResult)return;const input=document.getElementById('playerName');const name=input.value.trim().replace(/\s+/g,' ');if(!name){input.focus();return}const board=readBoard();board.push({name,gpa:Number(currentResult.gpa.toFixed(4)),year:PROGRAM[currentResult.year].title,hp:currentResult.hp,createdAt:Date.now()});try{localStorage.setItem(BOARD_KEY,JSON.stringify(board));document.getElementById('saveDialog').close();input.value='';renderLeaderboard();document.getElementById('leaderboardDialog').showModal()}catch(e){document.getElementById('saveSubtitle').textContent='Kunde inte spara. Kontrollera webbläsarens lagringsutrymme.'}}
+function saveScore(){if(!currentResult)return;const input=document.getElementById('playerName');const name=input.value.trim().replace(/\s+/g,' ');if(!name){input.focus();return}const board=readBoard();board.push({name,gpa:Number(currentResult.gpa.toFixed(4)),year:PROGRAM[currentResult.year].title,track:trackName(currentResult.year,currentResult.track),hp:currentResult.hp,createdAt:Date.now()});try{localStorage.setItem(BOARD_KEY,JSON.stringify(board));document.getElementById('saveDialog').close();input.value='';renderLeaderboard();document.getElementById('leaderboardDialog').showModal()}catch(e){document.getElementById('saveSubtitle').textContent='Kunde inte spara. Kontrollera webbläsarens lagringsutrymme.'}}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderLeaderboard(){const items=readBoard().sort((a,b)=>Number(b.gpa)-Number(a.gpa)||a.createdAt-b.createdAt).slice(0,10);const el=document.getElementById('leaderboardRows');if(!items.length){el.innerHTML='<div class="board-empty">Topplistan är tom än. Räkna ut ditt GPA och spara resultatet för att bli först!</div>';return}el.innerHTML='<ol class="board-list">'+items.map((x,i)=>`<li class="board-row"><span class="rank">${i+1}</span><div><div class="board-name">${escapeHtml(x.name)}</div><div class="board-meta">${escapeHtml(x.year||'KTH')} · ${fmtShort(Number(x.hp)||0)} hp</div></div><span class="board-gpa">${fmt(Number(x.gpa))}</span></li>`).join('')+'</ol>'}
+function renderLeaderboard(){const items=readBoard().sort((a,b)=>Number(b.gpa)-Number(a.gpa)||a.createdAt-b.createdAt).slice(0,10);const el=document.getElementById('leaderboardRows');if(!items.length){el.innerHTML='<div class="board-empty">Topplistan är tom än. Räkna ut ditt GPA och spara resultatet för att bli först!</div>';return}el.innerHTML='<ol class="board-list">'+items.map((x,i)=>`<li class="board-row"><span class="rank">${i+1}</span><div><div class="board-name">${escapeHtml(x.name)}</div><div class="board-meta">${escapeHtml(x.year||'KTH')}${x.track?' · '+escapeHtml(x.track):''} · ${fmtShort(Number(x.hp)||0)} hp</div></div><span class="board-gpa">${fmt(Number(x.gpa))}</span></li>`).join('')+'</ol>'}
 function openLeaderboard(){renderLeaderboard();document.getElementById('leaderboardDialog').showModal()}
-function exportGrades(){const data=JSON.stringify({version:1,scale,grades,year},null,2);const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='kth-gpa-betyg.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function importGrades(file){if(!file)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);if(d.scale)scale={...DEFAULT_SCALE,...d.scale};if(d.grades)grades=d.grades;if(d.year&&PROGRAM[d.year])year=String(d.year);save();renderYear();renderScale();renderCourses();hint('Betygen har importerats.');window.scrollTo(0,0)}catch(e){hint('Filen gick inte att läsa.')}};rd.readAsText(file)}
+function exportGrades(){const data=JSON.stringify({version:2,scale,grades,year,tracks},null,2);const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='kth-gpa-betyg.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function importGrades(file){if(!file)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);if(d.scale)scale={...DEFAULT_SCALE,...d.scale};if(d.grades)grades=d.grades;if(d.tracks&&typeof d.tracks==='object')tracks={...tracks,...d.tracks};if(d.year&&PROGRAM[d.year])year=String(d.year);if(d.track&&PROGRAM[year]?.tracks[d.track])tracks[year]=d.track;save();renderYear();renderScale();renderCourses();hint('Betygen har importerats.');window.scrollTo(0,0)}catch(e){hint('Filen gick inte att läsa.')}};rd.readAsText(file)}
 renderYear();renderScale();renderCourses();
 if(location.hash==='#resultat'&&calc().n)showResult();
-
 </script>
 </body>
 </html>
